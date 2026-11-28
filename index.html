@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Taghiyev · Unity Developer</title>
+<meta name="description" content="Unity developer: mobile games and VR training simulations.">
+<meta property="og:title" content="Ali Taghiyev · Unity Developer">
+<meta property="og:description" content="Mobile games and VR training simulations in Unity.">
+<meta property="og:image" content="assets/taptapdash/kit/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <!-- Compact header: name | links on one row, intro below (stacks on phones). -->
+  <div class="wrap hero-row">
+    <h1>Ali Taghiyev <span class="role">Unity developer · <span id="years" data-since="2021">2021–2026 · 5 years</span> · Türkiye</span></h1>
+    <nav class="contact">
+      <a href="mailto:alitaqhiyev@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/ali-tagiyev" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/alitaghiyev" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/@TutorialsHell" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+    <!-- TODO(human): rewrite this intro in your own voice (2-3 sentences). -->
+    <p class="lead">I make mobile games and VR training simulations in Unity.</p>
+  </div>
+</header>
+
+<main>
+
+  <!-- Games -->
+  <section class="wrap" id="projects">
+    <div class="section-head">
+      <h2>Games <span class="count" id="game-count"></span></h2>
+      <button type="button" class="reels-open-btn" data-open-reels>▶ Watch as reels</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="grid tall" id="grid-tall"></div>
+  </section>
+
+  <!-- Experience: newest first. Same wording as the CV. -->
+  <section class="wrap" id="experience">
+    <div class="section-head"><h2>Experience</h2></div>
+    <ol class="xp">
+      <li>
+        <p class="xp-when">Oct 2025 – present</p>
+        <div>
+          <h3>Unity VR Developer <span class="xp-at">· Defense technology company (NDA)</span></h3>
+          <ul>
+            <li>VR training simulations in Unity (C#, URP, XR Interaction Toolkit, OpenXR) for Meta Quest and PC VR</li>
+            <li>Rule-constrained procedural level generator: 2D grid layouts into 3D environments, seed-stable and checked across many seeds</li>
+            <li>Editor tools for the team (grid level editor, prop painters, layout validation), physics-based rope and hook interactions, NPCs with behavior trees and NavMesh</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <p class="xp-when">Dec 2023 – Feb 2024</p>
+        <div>
+          <h3>Game Developer Intern <span class="xp-at">· 2KeK Games</span></h3>
+          <ul>
+            <li>Worked on 3 live titles: <a href="#idle-restaurant">Idle Restaurant</a>, <a href="#sweet-fruit">Sweet Fruit</a> and <a href="#unblock-road">Unblock Road 3D</a></li>
+            <li>Integrated PlayFab, Singular, IronSource, AdMob and Unity Mediation; added 500+ levels to Sweet Fruit</li>
+            <li>Fixed third-party SDK build issues and debugged on iOS and Android devices</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <p class="xp-when">Jul 2022 – May 2023</p>
+        <div>
+          <h3>Game Developer <span class="xp-at">· L8 Studios</span></h3>
+          <ul>
+            <li>Developed and shipped mobile puzzle, word and hyper-casual games with Unity/C#</li>
+            <li>Prototyped an LLM-backed tool that generates word-game puzzles automatically</li>
+            <li>Built analytics integrations with UnityWebRequest and improved performance across shipped titles</li>
+          </ul>
+        </div>
+      </li>
+      <li>
+        <p class="xp-when">Apr 2022 – Jun 2022</p>
+        <div>
+          <h3>Game Developer Intern <span class="xp-at">· DijitalAdam</span></h3>
+          <ul>
+            <li>Built <a href="#sosyo-balikesir">Sosyo Balıkesir</a> for Balıkesir Metropolitan Municipality: real-time multiplayer with Photon, REST API integration tested with Postman</li>
+          </ul>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>© Ali Taghiyev · Türkiye</p>
+</footer>
+
+<div id="reels" class="reels" hidden role="dialog" aria-modal="true" aria-label="Projects as reels">
+  <div class="reels-frame">
+    <div class="reels-tools">
+      <button type="button" class="reels-tool" data-toggle-text aria-pressed="false" title="Hide text (H)">Hide text</button>
+      <button type="button" class="reels-tool" data-fullscreen title="Full screen (F)" hidden>⛶ Full screen</button>
+    </div>
+    <button type="button" class="reels-close" aria-label="Close reels and show the full portfolio">Full portfolio ✕</button>
+    <div class="reels-scroller" tabindex="0"></div>
+  </div>
+</div>
+
+<script src="projects.js"></script>
+<script src="main.js"></script>
+<script src="reels.js"></script>
+</body>
+</html>
