@@ -321,7 +321,7 @@ window.PROJECTS = [
   },
   {
     id: "letterpress-three",
-    title: "Letterpress Three",
+    title: "Three Line Press",
     year: "2026",
     tagline: "Calm word game set in a print shop. Fill in three words from the type case, pull the lever, and the page you set really gets printed, mistakes included.",
     short: "Word game in a print shop: set three words, then print the page.",
