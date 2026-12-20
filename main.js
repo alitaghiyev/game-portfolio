@@ -118,12 +118,12 @@ function renderCarousel(project, media) {
   return wrap;
 }
 
-// Phone games get a portrait tile, landscape games a wide one of the same height: carousel, title, year, one or two lines of text, three technologies.
+// One tile: carousel, title, year, one or two lines of text, three technologies.
 // A proof stat is a small number next to the title (full label as tooltip); its screenshot is the first slide.
 function renderCard(project) {
   const p = project.proof;
   const stat = p ? el("span", { class: "title-stat", text: p.stat, title: `${p.stat} ${p.label}` }) : null;
-  return el("article", { class: "card" + (project.media.portrait === false ? " wide" : ""), id: project.id, "data-id": project.id }, [
+  return el("article", { class: "card", id: project.id, "data-id": project.id }, [
     renderCarousel(project, renderMedia(project)),
     el("div", { class: "body" }, [
       el("h3", {}, [document.createTextNode(project.title), stat ? document.createTextNode(" ") : null, stat]),
@@ -134,8 +134,11 @@ function renderCard(project) {
   ]);
 }
 
+// Landscape games get the big 16:9 tiles on top, phone games the denser 9:16 grid below.
 function render() {
-  document.getElementById("grid").replaceChildren(...window.PROJECTS.map(renderCard));
+  const wide = p => p.media.portrait === false;
+  document.getElementById("grid").replaceChildren(...window.PROJECTS.filter(wide).map(renderCard));
+  document.getElementById("grid-tall").replaceChildren(...window.PROJECTS.filter(p => !wide(p)).map(renderCard));
   document.getElementById("game-count").textContent = window.PROJECTS.length;
 }
 

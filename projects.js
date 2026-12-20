@@ -1,7 +1,7 @@
 // Portfolio data. To add a project, add an object here; main.js renders it.
 // media.type: "video" (local mp4), "image" (local image), "youtube" (video id), or "none".
-// Order matters: the page and Reels show the projects in this order. Landscape clips (portrait: false) take 3 of the
-// 5 desktop columns, the rest take 1, so each row is "1 landscape + 2 portrait" or "5 portrait". Keep that when adding.
+// Order matters: Reels shows the projects in this order. On the page, landscape games (portrait: false) go to the big
+// tiles on top and the rest to the portrait grid below, each in this order.
 // tags: "mobile", "ai", "tools", "web" (kept as data; the filter bar was removed).
 // reel (optional): portrait media for the Reels view. { type: "video", src, poster } or { type: "images", srcs: [...] }.
 //   Without it, Reels falls back to media (cropped to fill the screen).
@@ -46,65 +46,6 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "bear-tower",
-    title: "Bear Tower",
-    year: "2026",
-    tagline: "A tower of cube bears on a tree stump. Tap a bear and it runs the way it faces, so find the ones with a clear path, fill the boats by color and chain taps into a honey storm.",
-    short: "Tap-away puzzle with a tower of cube bears: clear the path, fill the boats.",
-    tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/bear-tower/gameplay.mp4", poster: "assets/bear-tower/cover.webp", portrait: true },
-    shots: shots("bear-tower", 7),
-    stack: ["Unity 6", "C#", "URP", "Blender scripts", "WebGL", "AdMob", "Unity IAP"],
-    facts: [
-      "48 levels of three kinds (classic, boats, camouflage) on five tower shapes; tests prove that every one can be solved",
-      "Boat levels are tuned with simulated players, and 136 tests cover the rules and the screens",
-      "Bears come out of Blender scripts at 553-841 triangles and share one 64×128 palette texture; 59 FPS on a budget phone"
-    ],
-    links: []
-  },
-  {
-    id: "word-trio",
-    title: "Word Trio",
-    year: "2026",
-    tagline: "Word puzzles on a writing desk: three half-hidden words share one tray of letters. 48 levels add crossings, a surplus letter, frozen rows, a cipher and a hidden fourth word.",
-    short: "Three half-hidden words, one tray of letters, six kinds of puzzle.",
-    tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/word-trio/gameplay.mp4", poster: "assets/word-trio/cover.webp", portrait: true },
-    shots: shots("word-trio", 7),
-    stack: ["Unity 6", "C#", "URP", "TextMeshPro", "WebGL", "AdMob", "Unity IAP"],
-    facts: [
-      "Six puzzle types across six desks, a daily trio with a streak and a timed classic mode",
-      "Word lists in 10 languages, with the rules in a Unity-free C# core",
-      "98 EditMode and 40 PlayMode tests; touch, mouse or full keyboard play"
-    ],
-    links: []
-  },
-  {
-    id: "unblock-road",
-    title: "Unblock Road 3D – Car Slider",
-    year: "2023–2024 · 2KeK Games · published on Google Play, now removed",
-    tagline: "Timing puzzle on looping tracks: tap the red, yellow and blue buttons to move lifts, rotate corners and open bridges before your car gets there. 50+ levels, 30+ cars, 50K+ downloads.",
-    short: "Timing puzzle on looping tracks: move lifts and bridges before your car arrives.",
-    yearShort: "2023–24 · 2KeK Games · was on Google Play",
-    tags: ["mobile"],
-    team: true,
-    media: { type: "clip", src: "assets/unblock-road/gameplay.mp4", poster: "assets/unblock-road/cover.webp", portrait: true },
-    shots: shots("unblock-road", 8),
-    // proof (optional): a highlighted result with a screenshot and its source.
-    proof: {
-      stat: "50K+", label: "downloads on Google Play",
-      img: "assets/unblock-road/playstore_50k.webp",
-      url: "https://web.archive.org/web/20240416075853/https://play.google.com/store/apps/details?id=com.carslider3D",
-      source: "Store page, archived April 2024"
-    },
-    stack: ["Unity", "C#", "PlayFab", "AdMob", "Singular", "Unity Mediation"],
-    facts: [
-      "Integrated PlayFab, AdMob, Singular and Unity Mediation, built new features and fixed bugs in the live game",
-      "Resolved Android build problems caused by the third-party SDKs"
-    ],
-    links: [{ label: "Full gameplay (YouTube)", url: "https://www.youtube.com/watch?v=JQGjoKK6S9E" }]
-  },
-  {
     id: "hex-strategy",
     title: "Hex Strategy",
     year: "2026",
@@ -139,53 +80,36 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "chonky-bowl",
-    title: "Chonky Bowl",
-    year: "2026",
-    tagline: "Bubble shooter with cats. Match three and they drop into the bowl as food, and your own cat eats, gets rounder and wears whatever you bought it.",
-    short: "Cat bubble shooter: match three, fill the bowl, feed your cat.",
-    tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/chonky-bowl/gameplay.mp4", poster: "assets/chonky-bowl/cover.webp", portrait: true },
-    shots: shots("chonky-bowl", 7),
-    stack: ["Unity 6", "C#", "URP", "skia-python", "WebGL", "AdMob", "Unity IAP"],
+    id: "color-path",
+    title: "Color Path",
+    year: "2025",
+    tagline: "Slide colored cubes along fixed paths to their own finish tiles. Every step peels a layer and stepping on the wrong color loses the level, so the order of moves is the puzzle. 197 levels in a 2D and a 3D mode.",
+    short: "Slide colored cubes to their finish tiles; the order of moves is the puzzle.",
+    tags: ["mobile", "tools"],
+    media: { type: "clip", src: "assets/color-path/promo.mp4", poster: "assets/color-path/cover.webp", portrait: false },
+    shots: shots("color-path", 7),
+    stack: ["Unity 6", "C#", "URP", "DOTween", "Editor tooling"],
     facts: [
-      "48 levels on four streets and a two-minute classic mode",
-      "No physics engine: own hex grid and bounce paths; a solver plays every level to measure it",
-      "54 pieces for the cat and its room; all 2D art is drawn by Python scripts; 111 tests"
+      "Rules live in a plain C# simulation with a solver; a bot plays every level with it to prove each one can be solved",
+      "Level authoring tool inside the Unity Editor; the same levels drive both the 2D and the 3D view",
+      "Undo, hints, star ratings, a daily puzzle and level select; Turkish and English"
     ],
     links: []
   },
   {
-    id: "marble-run-off",
-    title: "Marble Run-Off",
-    year: "2026",
-    tagline: "A glass marble on a wooden toy track. Swipe between three lanes, jump, duck and smash through 40 courses in four rooms, or race three other marbles to the flag.",
-    short: "A glass marble on a wooden toy track: 40 courses, races and an endless run.",
-    tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/marble-run-off/gameplay.mp4", poster: "assets/marble-run-off/cover.webp", portrait: true },
-    shots: shots("marble-run-off", 7),
-    stack: ["Unity 6", "C#", "Ray-marched glass shader", "Blender scripts", "skia-python", "WebGL", "AdMob", "Unity IAP"],
+    id: "snake-color",
+    title: "Snake Color",
+    year: "2025",
+    tagline: "One-thumb arcade snake: tap left or right to steer, eat colored dots, and three of the same color in your tail pop. Keep the tail short or the run ends.",
+    short: "One-thumb snake: three of the same color in your tail pop.",
+    tags: ["mobile"],
+    media: { type: "clip", src: "assets/snake-color/gameplay.mp4", poster: "assets/snake-color/cover.webp", portrait: false },
+    shots: shots("snake-color", 6),
+    stack: ["Unity 6", "C#", "Input System"],
     facts: [
-      "No physics engine: the rules run headless, so a bot finishes all 40 courses in the test suite (174 tests)",
-      "19 marbles drawn with a small ray-marching glass shader; 78 low-poly models share one texture",
-      "Daily course, endless mode, quests and a mastery track; 10 languages"
-    ],
-    links: []
-  },
-  {
-    id: "jam-jar",
-    title: "Jam Jar",
-    year: "2026",
-    tagline: "Fruit shooter in a paper-cut kitchen. Match three to pop them, drop whole clusters into the jars, and work around walnuts, parcels, twin stems and unripe fruit.",
-    short: "Fruit shooter in a paper-cut kitchen: match three, fill the jars.",
-    tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/jam-jar/gameplay.mp4", poster: "assets/jam-jar/cover.webp", portrait: true },
-    shots: shots("jam-jar", 7),
-    stack: ["Unity 6", "C#", "uGUI", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
-    facts: [
-      "80 levels on ten pantry shelves, an order of the day and a 90-second rush",
-      "Shot counts per level are balanced by a bot",
-      "Jokers and a shop with 25 pieces; 10 languages"
+      "Dots spawn with Poisson disc sampling so colors never clump",
+      "Tail segments sit on the head's path by arc length (ring buffer), so spacing stays even at any speed",
+      "Core rules in plain C# with 35 EditMode tests; the Android build is about 21 MB"
     ],
     links: []
   },
@@ -207,6 +131,95 @@ window.PROJECTS = [
     links: []
   },
   {
+    id: "unblock-road",
+    title: "Unblock Road 3D – Car Slider",
+    year: "2023–2024 · 2KeK Games · published on Google Play, now removed",
+    tagline: "Timing puzzle on looping tracks: tap the red, yellow and blue buttons to move lifts, rotate corners and open bridges before your car gets there. 50+ levels, 30+ cars, 50K+ downloads.",
+    short: "Timing puzzle on looping tracks: move lifts and bridges before your car arrives.",
+    yearShort: "2023–24 · 2KeK Games · was on Google Play",
+    tags: ["mobile"],
+    team: true,
+    media: { type: "clip", src: "assets/unblock-road/gameplay.mp4", poster: "assets/unblock-road/cover.webp", portrait: true },
+    shots: shots("unblock-road", 8),
+    // proof (optional): a highlighted result with a screenshot and its source.
+    proof: {
+      stat: "50K+", label: "downloads on Google Play",
+      img: "assets/unblock-road/playstore_50k.webp",
+      url: "https://web.archive.org/web/20240416075853/https://play.google.com/store/apps/details?id=com.carslider3D",
+      source: "Store page, archived April 2024"
+    },
+    stack: ["Unity", "C#", "PlayFab", "AdMob", "Singular", "Unity Mediation"],
+    facts: [
+      "Integrated PlayFab, AdMob, Singular and Unity Mediation, built new features and fixed bugs in the live game",
+      "Resolved Android build problems caused by the third-party SDKs"
+    ],
+    links: [{ label: "Full gameplay (YouTube)", url: "https://www.youtube.com/watch?v=JQGjoKK6S9E" }]
+  },
+  {
+    id: "bear-tower",
+    title: "Bear Tower",
+    year: "2026",
+    tagline: "A tower of cube bears on a tree stump. Tap a bear and it runs the way it faces, so find the ones with a clear path, fill the boats by color and chain taps into a honey storm.",
+    short: "Tap-away puzzle with a tower of cube bears: clear the path, fill the boats.",
+    tags: ["mobile", "ai", "tools"],
+    media: { type: "clip", src: "assets/bear-tower/gameplay.mp4", poster: "assets/bear-tower/cover.webp", portrait: true },
+    shots: shots("bear-tower", 7),
+    stack: ["Unity 6", "C#", "URP", "Blender scripts", "WebGL", "AdMob", "Unity IAP"],
+    facts: [
+      "48 levels of three kinds (classic, boats, camouflage) on five tower shapes; tests prove that every one can be solved",
+      "Boat levels are tuned with simulated players, and 136 tests cover the rules and the screens",
+      "Bears come out of Blender scripts at 553-841 triangles and share one 64×128 palette texture; 59 FPS on a budget phone"
+    ],
+    links: []
+  },
+  {
+    id: "word-trio",
+    title: "Word Trio",
+    year: "2026",
+    tagline: "Word puzzles on a writing desk: three half-hidden words share one tray of letters. 48 levels add crossings, a surplus letter, frozen rows, a cipher and a hidden fourth word.",
+    short: "Three half-hidden words, one tray of letters, six kinds of puzzle.",
+    tags: ["mobile", "ai", "tools"],
+    media: { type: "clip", src: "assets/word-trio/gameplay.mp4", poster: "assets/word-trio/cover.webp", portrait: true },
+    shots: shots("word-trio", 7),
+    stack: ["Unity 6", "C#", "URP", "TextMeshPro", "WebGL", "AdMob", "Unity IAP"],
+    facts: [
+      "Six puzzle types across six desks, a daily trio with a streak and a timed classic mode",
+      "Word lists in 10 languages, with the rules in a Unity-free C# core",
+      "98 EditMode and 40 PlayMode tests; touch, mouse or full keyboard play"
+    ],
+    links: []
+  },
+  {
+    id: "chonky-bowl",
+    title: "Chonky Bowl",
+    year: "2026",
+    tagline: "Bubble shooter with cats. Match three and they drop into the bowl as food, and your own cat eats, gets rounder and wears whatever you bought it.",
+    short: "Cat bubble shooter: match three, fill the bowl, feed your cat.",
+    tags: ["mobile", "ai", "tools"],
+    media: { type: "clip", src: "assets/chonky-bowl/gameplay.mp4", poster: "assets/chonky-bowl/cover.webp", portrait: true },
+    shots: shots("chonky-bowl", 7),
+    stack: ["Unity 6", "C#", "URP", "skia-python", "WebGL", "AdMob", "Unity IAP"],
+    facts: [
+      "48 levels on four streets and a two-minute classic mode",
+      "No physics engine: own hex grid and bounce paths; a solver plays every level to measure it",
+      "54 pieces for the cat and its room; all 2D art is drawn by Python scripts; 111 tests"
+    ],
+    links: []
+  },
+  {
+    id: "brain-test",
+    title: "Brain Test-style puzzle",
+    year: "2023 · L8 Studios",
+    tagline: "Trick-question puzzles where the answer is hidden in the scene: drag the sun out from behind the clouds, move a car, fix a broken bridge.",
+    short: "Trick-question puzzles where the answer hides in the scene.",
+    tags: ["mobile"],
+    media: { type: "clip", src: "assets/brain-test/gameplay.mp4", poster: "assets/brain-test/cover.webp", portrait: true },
+    shots: shots("brain-test", 4),
+    stack: ["Unity", "C#"],
+    facts: ["Each level has its own touch-driven logic (drag, tap, combine objects)"],
+    links: []
+  },
+  {
     id: "sosyo-balikesir",
     title: "Sosyo Balıkesir",
     year: "2022 · DijitalAdam (internship) · built for Balıkesir Metropolitan Municipality, was on Google Play and the App Store",
@@ -224,6 +237,40 @@ window.PROJECTS = [
       "Connected the Unity client to the Laravel REST API with UnityWebRequest and tested the endpoints with Postman"
     ],
     links: [{ label: "Archived website", url: "https://web.archive.org/web/20240621064553/https://www.sosyobalikesir.com/nasil-kullanilir" }]
+  },
+  {
+    id: "bingo",
+    title: "Bingo 75",
+    year: "2026",
+    tagline: "75-ball bingo on paper cards with an ink stamp. 96 sheets change the rules as you go: golden ink, folded corners, fading numbers, carbon copies and two cards at once.",
+    short: "75-ball bingo on paper: 96 sheets that keep changing the rules.",
+    tags: ["mobile", "ai", "tools"],
+    media: { type: "clip", src: "assets/bingo/gameplay.mp4", poster: "assets/bingo/cover.webp", portrait: true },
+    shots: shots("bingo", 7),
+    stack: ["Unity 6", "C#", "URP", "DOTween", "skia-python", "WebGL", "AdMob", "Unity IAP"],
+    facts: [
+      "96 sheets in 12 blocks, a daily card, quests, a stamp album and a stationery shop with 40 pieces",
+      "A bot plays every sheet to set its time limit and star scores",
+      "Quick marks build a tempo worth up to double points; 10 languages"
+    ],
+    links: []
+  },
+  {
+    id: "marble-run-off",
+    title: "Marble Run-Off",
+    year: "2026",
+    tagline: "A glass marble on a wooden toy track. Swipe between three lanes, jump, duck and smash through 40 courses in four rooms, or race three other marbles to the flag.",
+    short: "A glass marble on a wooden toy track: 40 courses, races and an endless run.",
+    tags: ["mobile", "ai", "tools"],
+    media: { type: "clip", src: "assets/marble-run-off/gameplay.mp4", poster: "assets/marble-run-off/cover.webp", portrait: true },
+    shots: shots("marble-run-off", 7),
+    stack: ["Unity 6", "C#", "Ray-marched glass shader", "Blender scripts", "skia-python", "WebGL", "AdMob", "Unity IAP"],
+    facts: [
+      "No physics engine: the rules run headless, so a bot finishes all 40 courses in the test suite (174 tests)",
+      "19 marbles drawn with a small ray-marching glass shader; 78 low-poly models share one texture",
+      "Daily course, endless mode, quests and a mastery track; 10 languages"
+    ],
+    links: []
   },
   {
     id: "speedball",
@@ -260,19 +307,19 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "bingo",
-    title: "Bingo 75",
+    id: "jam-jar",
+    title: "Jam Jar",
     year: "2026",
-    tagline: "75-ball bingo on paper cards with an ink stamp. 96 sheets change the rules as you go: golden ink, folded corners, fading numbers, carbon copies and two cards at once.",
-    short: "75-ball bingo on paper: 96 sheets that keep changing the rules.",
+    tagline: "Fruit shooter in a paper-cut kitchen. Match three to pop them, drop whole clusters into the jars, and work around walnuts, parcels, twin stems and unripe fruit.",
+    short: "Fruit shooter in a paper-cut kitchen: match three, fill the jars.",
     tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/bingo/gameplay.mp4", poster: "assets/bingo/cover.webp", portrait: true },
-    shots: shots("bingo", 7),
-    stack: ["Unity 6", "C#", "URP", "DOTween", "skia-python", "WebGL", "AdMob", "Unity IAP"],
+    media: { type: "clip", src: "assets/jam-jar/gameplay.mp4", poster: "assets/jam-jar/cover.webp", portrait: true },
+    shots: shots("jam-jar", 7),
+    stack: ["Unity 6", "C#", "uGUI", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "96 sheets in 12 blocks, a daily card, quests, a stamp album and a stationery shop with 40 pieces",
-      "A bot plays every sheet to set its time limit and star scores",
-      "Quick marks build a tempo worth up to double points; 10 languages"
+      "80 levels on ten pantry shelves, an order of the day and a 90-second rush",
+      "Shot counts per level are balanced by a bot",
+      "Jokers and a shop with 25 pieces; 10 languages"
     ],
     links: []
   },
@@ -294,36 +341,6 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "crate-yard",
-    title: "Crate Yard",
-    year: "2026",
-    tagline: "3D tap-away puzzle on a harbour quay. Each crate has an arrow; tap the ones with a clear path and they slide off onto the belt. Ropes, powder, ice and chained pairs get in the way.",
-    short: "3D tap-away puzzle: tap crates with a clear path to slide them off.",
-    tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/crate-yard/gameplay.mp4", poster: "assets/crate-yard/cover.webp", portrait: true },
-    shots: shots("crate-yard", 7),
-    stack: ["Unity 6", "C#", "Blender scripts", "GPU instancing", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
-    facts: [
-      "120 loads on ten quays in five kinds of weather, a daily load and a quay to build up",
-      "Levels are built backwards, so every one is solvable; tests solve all 120 plus two years of daily loads",
-      "130-crate level in 32 draw calls, zero allocations per frame"
-    ],
-    links: []
-  },
-  {
-    id: "brain-test",
-    title: "Brain Test-style puzzle",
-    year: "2023 · L8 Studios",
-    tagline: "Trick-question puzzles where the answer is hidden in the scene: drag the sun out from behind the clouds, move a car, fix a broken bridge.",
-    short: "Trick-question puzzles where the answer hides in the scene.",
-    tags: ["mobile"],
-    media: { type: "clip", src: "assets/brain-test/gameplay.mp4", poster: "assets/brain-test/cover.webp", portrait: true },
-    shots: shots("brain-test", 4),
-    stack: ["Unity", "C#"],
-    facts: ["Each level has its own touch-driven logic (drag, tap, combine objects)"],
-    links: []
-  },
-  {
     id: "bingo-l8",
     title: "Bingo",
     year: "2023 · L8 Studios",
@@ -339,36 +356,19 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "color-path",
-    title: "Color Path",
-    year: "2025",
-    tagline: "Slide colored cubes along fixed paths to their own finish tiles. Every step peels a layer and stepping on the wrong color loses the level, so the order of moves is the puzzle. 197 levels in a 2D and a 3D mode.",
-    short: "Slide colored cubes to their finish tiles; the order of moves is the puzzle.",
-    tags: ["mobile", "tools"],
-    media: { type: "clip", src: "assets/color-path/promo.mp4", poster: "assets/color-path/cover.webp", portrait: false },
-    shots: shots("color-path", 7),
-    stack: ["Unity 6", "C#", "URP", "DOTween", "Editor tooling"],
+    id: "crate-yard",
+    title: "Crate Yard",
+    year: "2026",
+    tagline: "3D tap-away puzzle on a harbour quay. Each crate has an arrow; tap the ones with a clear path and they slide off onto the belt. Ropes, powder, ice and chained pairs get in the way.",
+    short: "3D tap-away puzzle: tap crates with a clear path to slide them off.",
+    tags: ["mobile", "ai", "tools"],
+    media: { type: "clip", src: "assets/crate-yard/gameplay.mp4", poster: "assets/crate-yard/cover.webp", portrait: true },
+    shots: shots("crate-yard", 7),
+    stack: ["Unity 6", "C#", "Blender scripts", "GPU instancing", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "Rules live in a plain C# simulation with a solver; a bot plays every level with it to prove each one can be solved",
-      "Level authoring tool inside the Unity Editor; the same levels drive both the 2D and the 3D view",
-      "Undo, hints, star ratings, a daily puzzle and level select; Turkish and English"
-    ],
-    links: []
-  },
-  {
-    id: "snake-color",
-    title: "Snake Color",
-    year: "2025",
-    tagline: "One-thumb arcade snake: tap left or right to steer, eat colored dots, and three of the same color in your tail pop. Keep the tail short or the run ends.",
-    short: "One-thumb snake: three of the same color in your tail pop.",
-    tags: ["mobile"],
-    media: { type: "clip", src: "assets/snake-color/gameplay.mp4", poster: "assets/snake-color/cover.webp", portrait: false },
-    shots: shots("snake-color", 6),
-    stack: ["Unity 6", "C#", "Input System"],
-    facts: [
-      "Dots spawn with Poisson disc sampling so colors never clump",
-      "Tail segments sit on the head's path by arc length (ring buffer), so spacing stays even at any speed",
-      "Core rules in plain C# with 35 EditMode tests; the Android build is about 21 MB"
+      "120 loads on ten quays in five kinds of weather, a daily load and a quay to build up",
+      "Levels are built backwards, so every one is solvable; tests solve all 120 plus two years of daily loads",
+      "130-crate level in 32 draw calls, zero allocations per frame"
     ],
     links: []
   },
