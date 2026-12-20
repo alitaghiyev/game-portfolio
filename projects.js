@@ -156,19 +156,19 @@ window.PROJECTS = [
     links: [{ label: "Full gameplay (YouTube)", url: "https://www.youtube.com/watch?v=JQGjoKK6S9E" }]
   },
   {
-    id: "cube-crunch",
-    title: "Cube Crunch",
+    id: "bear-tower",
+    title: "Bear Tower",
     year: "2026",
-    tagline: "3D tap-away puzzle against the clock: tap arrow cubes to slide them off a big block, keep combos going and clear it before time runs out.",
-    short: "3D tap-away puzzle: slide arrow cubes off the block before time runs out.",
-    tags: ["mobile"],
-    media: { type: "clip", src: "assets/cube-crunch/gameplay.mp4", poster: "assets/cube-crunch/cover.webp", portrait: true },
-    shots: shots("cube-crunch", 6),
-    stack: ["Unity 6", "C#", "URP", "WebGL"],
+    tagline: "A tower of cube bears on a tree stump. Tap a bear and it runs the way it faces, so find the ones with a clear path, fill the boats by color and chain taps into a honey storm.",
+    short: "Tap-away puzzle with a tower of cube bears: clear the path, fill the boats.",
+    tags: ["mobile", "ai", "tools"],
+    media: { type: "clip", src: "assets/bear-tower/gameplay.mp4", poster: "assets/bear-tower/cover.webp", portrait: true },
+    shots: shots("bear-tower", 7),
+    stack: ["Unity 6", "C#", "URP", "Blender scripts", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "Procedural level generation with seamless off-camera level loading",
-      "Seed-based level generation, so competing players get the same levels in sync",
-      "Turkish/English UI"
+      "48 levels of three kinds (classic, boats, camouflage) on five tower shapes; tests prove that every one can be solved",
+      "Boat levels are tuned with simulated players, and 136 tests cover the rules and the screens",
+      "Bears come out of Blender scripts at 553-841 triangles and share one 64×128 palette texture; 59 FPS on a budget phone"
     ],
     links: []
   },
@@ -176,16 +176,33 @@ window.PROJECTS = [
     id: "word-trio",
     title: "Word Trio",
     year: "2026",
-    tagline: "Timed word puzzle: fill the missing letters of three words from a shared tray, then solve a bonus word built from the starred letters in 11 seconds.",
-    short: "Fill three half-hidden words, then crack the bonus word.",
-    tags: ["mobile"],
+    tagline: "Word puzzles on a writing desk: three half-hidden words share one tray of letters. 48 levels add crossings, a surplus letter, frozen rows, a cipher and a hidden fourth word.",
+    short: "Three half-hidden words, one tray of letters, six kinds of puzzle.",
+    tags: ["mobile", "ai", "tools"],
     media: { type: "clip", src: "assets/word-trio/gameplay.mp4", poster: "assets/word-trio/cover.webp", portrait: true },
-    shots: shots("word-trio", 6),
-    stack: ["Unity 6", "C#", "URP", "TextMeshPro"],
+    shots: shots("word-trio", 7),
+    stack: ["Unity 6", "C#", "URP", "TextMeshPro", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "Game rules live in a Unity-free C# core with tests",
-      "Cleaned Turkish and English word lists (4–6 letters, no duplicates, offensive words filtered)",
-      "Touch, mouse or full keyboard play"
+      "Six puzzle types across six desks, a daily trio with a streak and a timed classic mode",
+      "Word lists in 10 languages, with the rules in a Unity-free C# core",
+      "98 EditMode and 40 PlayMode tests; touch, mouse or full keyboard play"
+    ],
+    links: []
+  },
+  {
+    id: "chonky-bowl",
+    title: "Chonky Bowl",
+    year: "2026",
+    tagline: "Bubble shooter with cats. Match three and they drop into the bowl as food, and your own cat eats, gets rounder and wears whatever you bought it.",
+    short: "Cat bubble shooter: match three, fill the bowl, feed your cat.",
+    tags: ["mobile", "ai", "tools"],
+    media: { type: "clip", src: "assets/chonky-bowl/gameplay.mp4", poster: "assets/chonky-bowl/cover.webp", portrait: true },
+    shots: shots("chonky-bowl", 7),
+    stack: ["Unity 6", "C#", "URP", "skia-python", "WebGL", "AdMob", "Unity IAP"],
+    facts: [
+      "48 levels on four streets and a two-minute classic mode",
+      "No physics engine: own hex grid and bounce paths; a solver plays every level to measure it",
+      "54 pieces for the cat and its room; all 2D art is drawn by Python scripts; 111 tests"
     ],
     links: []
   },
@@ -225,16 +242,16 @@ window.PROJECTS = [
     id: "bingo",
     title: "Bingo 75",
     year: "2026",
-    tagline: "Two-minute 75-ball bingo: a new ball every few seconds, tap your number while it is fresh for more points, and hit BINGO when a line is full.",
-    short: "Two-minute 75-ball bingo: the faster you mark, the more you score.",
-    tags: ["mobile"],
+    tagline: "75-ball bingo on paper cards with an ink stamp. 96 sheets change the rules as you go: golden ink, folded corners, fading numbers, carbon copies and two cards at once.",
+    short: "75-ball bingo on paper: 96 sheets that keep changing the rules.",
+    tags: ["mobile", "ai", "tools"],
     media: { type: "clip", src: "assets/bingo/gameplay.mp4", poster: "assets/bingo/cover.webp", portrait: true },
-    shots: shots("bingo", 6),
-    stack: ["Unity 6", "C#", "URP", "DOTween"],
+    shots: shots("bingo", 7),
+    stack: ["Unity 6", "C#", "URP", "DOTween", "skia-python", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "Score per mark falls with the ball's age, wrong taps cost points",
-      "Power-ups: +10 seconds, free mark, pick the next ball, double points",
-      "Turkish/English UI that fits portrait and wide windows, covered by EditMode and PlayMode tests"
+      "96 sheets in 12 blocks, a daily card, quests, a stamp album and a stationery shop with 40 pieces",
+      "A bot plays every sheet to set its time limit and star scores",
+      "Quick marks build a tempo worth up to double points; 10 languages"
     ],
     links: []
   },
@@ -242,32 +259,33 @@ window.PROJECTS = [
     id: "marble-run-off",
     title: "Marble Run-Off",
     year: "2026",
-    tagline: "Endless runner with a glass marble on a wooden toy track in a carpenter's workshop.",
-    short: "Endless runner: a glass marble on a wooden toy track.",
-    tags: ["mobile", "ai"],
+    tagline: "A glass marble on a wooden toy track. Swipe between three lanes, jump, duck and smash through 40 courses in four rooms, or race three other marbles to the flag.",
+    short: "A glass marble on a wooden toy track: 40 courses, races and an endless run.",
+    tags: ["mobile", "ai", "tools"],
     media: { type: "clip", src: "assets/marble-run-off/gameplay.mp4", poster: "assets/marble-run-off/cover.webp", portrait: true },
-    shots: shots("marble-run-off", 6),
-    stack: ["Unity 6", "C#", "Ray-marched glass shader", "Blender scripts", "skia-python"],
+    shots: shots("marble-run-off", 7),
+    stack: ["Unity 6", "C#", "Ray-marched glass shader", "Blender scripts", "skia-python", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "No physics engine; the rules run headless so a bot and tests can play the game",
-      "12 marbles drawn with a small ray-marching glass shader, 48 low-poly models on one texture"
+      "No physics engine: the rules run headless, so a bot finishes all 40 courses in the test suite (174 tests)",
+      "19 marbles drawn with a small ray-marching glass shader; 78 low-poly models share one texture",
+      "Daily course, endless mode, quests and a mastery track; 10 languages"
     ],
     links: []
   },
   {
     id: "speedball",
-    title: "SpeedBall",
+    title: "Speed Ball",
     year: "2026",
-    tagline: "One-finger endless ball runner: steer around walls and windmills, collect gems, and jump from platform to platform, a little faster each time.",
-    short: "One-finger ball runner that speeds up with every jump.",
-    tags: ["mobile"],
+    tagline: "Three-lane ball runner above the clouds. Swipe between lanes, jump the hurdles, duck under beams and dash through bricks on 40 levels, a daily run or an endless one.",
+    short: "Three-lane ball runner: jump, duck and dash through 40 levels.",
+    tags: ["mobile", "ai", "tools"],
     media: { type: "clip", src: "assets/speedball/gameplay.mp4", poster: "assets/speedball/cover.webp", portrait: true },
-    shots: shots("speedball", 6),
-    stack: ["Unity 6", "C#", "URP", "Blender"],
+    shots: shots("speedball", 7),
+    stack: ["Unity 6", "C#", "URP", "Blender", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "19 platforms built in code from JSON track data",
-      "Magnet, shield, extra life and a wing that flies the ball over long gaps",
-      "Touch, mouse and keyboard input; light URP setup for phones and browsers"
+      "26 platforms built in code from JSON track data",
+      "An autopilot plays the levels to test them and to set the star scores",
+      "Wing, magnet and shield pickups, 36 shop pieces; 10 languages"
     ],
     links: []
   },
@@ -275,15 +293,16 @@ window.PROJECTS = [
     id: "tombala-express",
     title: "Tombala Express",
     year: "2026",
-    tagline: "Timed tombala on a night train. Numbers flip on a split-flap board and you punch real holes in a long train ticket.",
+    tagline: "Timed tombala on a night train. Numbers flip on a split-flap board, you punch real holes in a long ticket, and a good streak builds steam for a ×5 express.",
     short: "Timed tombala on a night train with a split-flap board.",
     tags: ["mobile", "ai", "tools"],
     media: { type: "clip", src: "assets/tombala-express/gameplay.mp4", poster: "assets/tombala-express/cover.webp", portrait: true },
-    shots: shots("tombala-express", 6),
-    stack: ["Unity 6", "C#", "skia-python", "numpy audio"],
+    shots: shots("tombala-express", 7),
+    stack: ["Unity 6", "C#", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "40 stations across five regions, plus a daily route and an endless night run",
-      "A console tool plays each station hundreds of times with a bot to set the star scores"
+      "56 stations in seven regions, conductor duels, daily, night and special runs, and a weekly line",
+      "A console tool plays each station with bots to set the star scores; 156 tests",
+      "6 locomotives and 12 wagons to collect, a postcard album; 24 draw calls during play"
     ],
     links: []
   },
@@ -291,15 +310,16 @@ window.PROJECTS = [
     id: "jam-jar",
     title: "Jam Jar",
     year: "2026",
-    tagline: "Fruit shooter in a paper-cut kitchen. Match three to pop them, drop whole clusters to fill the jars on the shelf.",
+    tagline: "Fruit shooter in a paper-cut kitchen. Match three to pop them, drop whole clusters into the jars, and work around walnuts, parcels, twin stems and unripe fruit.",
     short: "Fruit shooter in a paper-cut kitchen: match three, fill the jars.",
-    tags: ["mobile", "ai"],
+    tags: ["mobile", "ai", "tools"],
     media: { type: "clip", src: "assets/jam-jar/gameplay.mp4", poster: "assets/jam-jar/cover.webp", portrait: true },
     shots: shots("jam-jar", 7),
-    stack: ["Unity 6", "C#", "uGUI", "skia-python", "numpy audio"],
+    stack: ["Unity 6", "C#", "uGUI", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "40 levels and a 90-second rush mode; shot counts per level are balanced by a bot",
-      "3 batches during play, everything pooled from one atlas"
+      "80 levels on ten pantry shelves, an order of the day and a 90-second rush",
+      "Shot counts per level are balanced by a bot",
+      "Jokers and a shop with 25 pieces; 10 languages"
     ],
     links: []
   },
@@ -320,18 +340,19 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "letterpress-three",
+    id: "three-line-press",
     title: "Three Line Press",
     year: "2026",
     tagline: "Calm word game set in a print shop. Fill in three words from the type case, pull the lever, and the page you set really gets printed, mistakes included.",
     short: "Word game in a print shop: set three words, then print the page.",
     tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/letterpress-three/gameplay.mp4", poster: "assets/letterpress-three/cover.webp", portrait: true },
-    shots: shots("letterpress-three", 6),
-    stack: ["Unity 6", "C#", "Custom ink shader", "skia-python", "numpy audio"],
+    media: { type: "clip", src: "assets/three-line-press/gameplay.mp4", poster: "assets/three-line-press/cover.webp", portrait: true },
+    shots: shots("three-line-press", 7),
+    stack: ["Unity 6", "C#", "Custom ink shader", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "96 pages per language in Turkish and English, from hand-written word lists of about 1,400 words each",
-      "A generator keeps only pages with exactly one solution; 49 tests check every page and 366 daily pages"
+      "12 jobs and 96 sheets per language in 10 languages, with rules such as chains, mirrored type, two inks and broken letters",
+      "A generator keeps only sheets with exactly one solution; tests check every sheet and 366 daily ones per language",
+      "Lay out your own posters, and collect a weekly gazette from the daily sheets; 280 tests"
     ],
     links: []
   },
@@ -354,14 +375,15 @@ window.PROJECTS = [
     id: "crate-yard",
     title: "Crate Yard",
     year: "2026",
-    tagline: "3D tap-away puzzle on a foggy harbour. Each crate has an arrow; tap the ones with a clear path and they slide off onto the belt.",
+    tagline: "3D tap-away puzzle on a harbour quay. Each crate has an arrow; tap the ones with a clear path and they slide off onto the belt. Ropes, powder, ice and chained pairs get in the way.",
     short: "3D tap-away puzzle: tap crates with a clear path to slide them off.",
     tags: ["mobile", "ai", "tools"],
     media: { type: "clip", src: "assets/crate-yard/gameplay.mp4", poster: "assets/crate-yard/cover.webp", portrait: true },
-    shots: shots("crate-yard", 6),
-    stack: ["Unity 6", "C#", "Blender scripts", "GPU instancing", "skia-python", "numpy audio"],
+    shots: shots("crate-yard", 7),
+    stack: ["Unity 6", "C#", "Blender scripts", "GPU instancing", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "Levels are built backwards, so every one of the 60 is solvable in any order; tests solve all of them plus two years of daily puzzles",
+      "120 loads on ten quays in five kinds of weather, a daily load and a quay to build up",
+      "Levels are built backwards, so every one is solvable; tests solve all 120 plus two years of daily loads",
       "130-crate level in 32 draw calls, zero allocations per frame"
     ],
     links: []
