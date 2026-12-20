@@ -244,19 +244,19 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "chonky-bowl",
-    title: "Chonky Bowl",
+    id: "speedball",
+    title: "Speed Ball",
     year: "2026",
-    tagline: "Bubble shooter with cats. Match three and they drop into the bowl as food, and your own cat eats, gets rounder and wears whatever you bought it.",
-    short: "Cat bubble shooter: match three, fill the bowl, feed your cat.",
+    tagline: "Three-lane ball runner above the clouds. Swipe between lanes, jump the hurdles, duck under beams and dash through bricks on 40 levels, a daily run or an endless one.",
+    short: "Three-lane ball runner: jump, duck and dash through 40 levels.",
     tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/chonky-bowl/gameplay.mp4", poster: "assets/chonky-bowl/cover.webp", portrait: true },
-    shots: shots("chonky-bowl", 7),
-    stack: ["Unity 6", "C#", "URP", "skia-python", "WebGL", "AdMob", "Unity IAP"],
+    media: { type: "clip", src: "assets/speedball/gameplay.mp4", poster: "assets/speedball/cover.webp", portrait: true },
+    shots: shots("speedball", 7),
+    stack: ["Unity 6", "C#", "URP", "Blender", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "48 levels on four streets and a two-minute classic mode",
-      "No physics engine: own hex grid and bounce paths; a solver plays every level to measure it",
-      "54 pieces for the cat and its room; all 2D art is drawn by Python scripts; 111 tests"
+      "26 platforms built in code from JSON track data",
+      "An autopilot plays the levels to test them and to set the star scores",
+      "Wing, magnet and shield pickups, 36 shop pieces; 10 languages"
     ],
     links: []
   },
@@ -327,19 +327,19 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "speedball",
-    title: "Speed Ball",
+    id: "chonky-bowl",
+    title: "Chonky Bowl",
     year: "2026",
-    tagline: "Three-lane ball runner above the clouds. Swipe between lanes, jump the hurdles, duck under beams and dash through bricks on 40 levels, a daily run or an endless one.",
-    short: "Three-lane ball runner: jump, duck and dash through 40 levels.",
+    tagline: "Bubble shooter with cats. Match three and they drop into the bowl as food, and your own cat eats, gets rounder and wears whatever you bought it.",
+    short: "Cat bubble shooter: match three, fill the bowl, feed your cat.",
     tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/speedball/gameplay.mp4", poster: "assets/speedball/cover.webp", portrait: true },
-    shots: shots("speedball", 7),
-    stack: ["Unity 6", "C#", "URP", "Blender", "WebGL", "AdMob", "Unity IAP"],
+    media: { type: "clip", src: "assets/chonky-bowl/gameplay.mp4", poster: "assets/chonky-bowl/cover.webp", portrait: true },
+    shots: shots("chonky-bowl", 7),
+    stack: ["Unity 6", "C#", "URP", "skia-python", "WebGL", "AdMob", "Unity IAP"],
     facts: [
-      "26 platforms built in code from JSON track data",
-      "An autopilot plays the levels to test them and to set the star scores",
-      "Wing, magnet and shield pickups, 36 shop pieces; 10 languages"
+      "48 levels on four streets and a two-minute classic mode",
+      "No physics engine: own hex grid and bounce paths; a solver plays every level to measure it",
+      "54 pieces for the cat and its room; all 2D art is drawn by Python scripts; 111 tests"
     ],
     links: []
   },
@@ -357,23 +357,6 @@ window.PROJECTS = [
       "56 stations in seven regions, conductor duels, daily, night and special runs, and a weekly line",
       "A console tool plays each station with bots to set the star scores; 156 tests",
       "6 locomotives and 12 wagons to collect, a postcard album; 24 draw calls during play"
-    ],
-    links: []
-  },
-  {
-    id: "jam-jar",
-    title: "Jam Jar",
-    year: "2026",
-    tagline: "Fruit shooter in a paper-cut kitchen. Match three to pop them, drop whole clusters into the jars, and work around walnuts, parcels, twin stems and unripe fruit.",
-    short: "Fruit shooter in a paper-cut kitchen: match three, fill the jars.",
-    tags: ["mobile", "ai", "tools"],
-    media: { type: "clip", src: "assets/jam-jar/gameplay.mp4", poster: "assets/jam-jar/cover.webp", portrait: true },
-    shots: shots("jam-jar", 7),
-    stack: ["Unity 6", "C#", "uGUI", "skia-python", "numpy audio", "WebGL", "AdMob", "Unity IAP"],
-    facts: [
-      "80 levels on ten pantry shelves, an order of the day and a 90-second rush",
-      "Shot counts per level are balanced by a bot",
-      "Jokers and a shop with 25 pieces; 10 languages"
     ],
     links: []
   },
