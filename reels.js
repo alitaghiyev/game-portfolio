@@ -25,7 +25,7 @@
 
     if (m.type === "video" || m.type === "clip") {
       if (m.type === "clip" && !m.portrait) box.classList.add("contain");
-      box.append(make("video", { "data-src": m.src, poster: m.type === "clip" ? ((p.shots && p.shots[0]) || "") : (m.poster || ""), muted: "", loop: "", playsinline: "", preload: "none" }));
+      box.append(make("video", { "data-src": m.src, "data-poster": m.type === "clip" ? ((p.shots && p.shots[0]) || "") : (m.poster || ""), muted: "", loop: "", playsinline: "", preload: "none" }));
     } else if (m.type === "images") {
       m.srcs.forEach((s, i) => box.append(make("img", { "data-src": s, alt: `${p.title} screenshot ${i + 1}`, class: i === 0 ? "on" : "" })));
     } else if (m.type === "image") {
@@ -220,6 +220,7 @@
 
   function attachSources(reelEl) {
     reelEl.querySelectorAll("[data-src]").forEach(n => {
+      if (n.dataset.poster) n.poster = n.dataset.poster;
       if (n.tagName === "VIDEO") n.muted = true; // the attribute alone is not enough for autoplay in every browser
       n.src = n.dataset.src;
       n.removeAttribute("data-src");

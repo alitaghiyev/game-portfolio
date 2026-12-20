@@ -28,6 +28,27 @@ const previewObserver = "IntersectionObserver" in window && !reduceMotion
   : null;
 function autoPreview(video) { if (previewObserver) previewObserver.observe(video); }
 
+// Covers and screenshots are fetched only when their card comes near the screen, and screenshots only after the page
+// itself has loaded. Asking for every picture at once (about 200 files) could stall the whole page.
+function loadPictures(card) {
+  const video = card.querySelector("video[data-poster]");
+  if (video) { video.poster = video.dataset.poster; video.removeAttribute("data-poster"); }
+  pageLoaded.then(() => card.querySelectorAll("img[data-src]").forEach(img => {
+    img.src = img.dataset.src;
+    img.removeAttribute("data-src");
+  }));
+}
+const pageLoaded = new Promise(done => {
+  if (document.readyState === "complete") done();
+  else window.addEventListener("load", done, { once: true });
+});
+const pictureObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+      for (const e of entries) if (e.isIntersecting) { pictureObserver.unobserve(e.target); loadPictures(e.target); }
+    }, { rootMargin: "300px 0px" })
+  : null;
+function lazyPictures(card) { if (pictureObserver) pictureObserver.observe(card); else loadPictures(card); }
+
 // YouTube is loaded only on click: a thumbnail first, the iframe after.
 // Seven iframes on first load would make the page slow on phones.
 function renderMedia(project) {
@@ -40,7 +61,7 @@ function renderMedia(project) {
     // Silent preview: the clip loops muted while it is on screen (see autoPreview). A click restarts it
     // with controls, and with sound if SOUND (projects.js) is on, inside the same box.
     box.classList.add("clip");
-    const v = el("video", { poster: m.poster, loop: "", playsinline: "", preload: "none", "aria-label": `${project.title} gameplay video` });
+    const v = el("video", { "data-poster": m.poster, loop: "", playsinline: "", preload: "none", "aria-label": `${project.title} gameplay video` });
     v.muted = true;
     v.dataset.src = m.src;
     const play = el("button", { class: "play sound", "aria-label": `Play ${project.title}${window.SOUND ? " with sound" : ""}`, text: window.SOUND ? "🔊 Sound" : "▶ Play" });
@@ -94,7 +115,7 @@ function renderCarousel(project, media) {
   track.append(el("div", { class: "slide slide-main" }, [media]));
   const shots = [...(project.proof ? [project.proof.img] : []), ...(project.shots || [])];
   shots.forEach((src, i) => track.append(el("div", { class: "slide slide-shot" }, [
-    el("img", { class: "shot", src, alt: `${project.title} screenshot ${i + 1}`, loading: "lazy", tabindex: "0", title: "Click to enlarge" })
+    el("img", { class: "shot", "data-src": src, alt: `${project.title} screenshot ${i + 1}`, tabindex: "0", title: "Click to enlarge" })
   ])));
   if (project.facts.length) {
     track.append(el("div", { class: "slide slide-notes" }, [el("ul", {}, project.facts.map(f => el("li", { text: f })))]));
@@ -113,6 +134,7 @@ function renderCarousel(project, media) {
     next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
   };
   track.addEventListener("scroll", sync, { passive: true });
+  track.addEventListener("load", sync, true);  // pictures arriving later change the width
   window.addEventListener("resize", sync);
   requestAnimationFrame(sync);
   wrap.append(prev, next);
@@ -140,6 +162,7 @@ function render() {
   const wide = p => p.media.portrait === false;
   document.getElementById("grid").replaceChildren(...window.PROJECTS.filter(wide).map(renderCard));
   document.getElementById("grid-tall").replaceChildren(...window.PROJECTS.filter(p => !wide(p)).map(renderCard));
+  document.querySelectorAll("#projects .card").forEach(lazyPictures);
   document.getElementById("game-count").textContent = window.PROJECTS.length;
 }
 
