@@ -38,7 +38,7 @@ function renderMedia(project) {
     box.append(el("video", { src: m.src, poster: m.poster || "", muted: "", loop: "", playsinline: "", autoplay: "" }));
   } else if (m.type === "clip") {
     // Silent preview: the clip loops muted while it is on screen (see autoPreview). A click restarts it
-    // with sound and controls, inside the same box. Portrait clips then get a button to enlarge and shrink.
+    // with sound and controls, inside the same box.
     box.classList.add("clip");
     const v = el("video", { poster: m.poster, loop: "", playsinline: "", preload: "none", "aria-label": `${project.title} gameplay video` });
     v.muted = true;
@@ -63,16 +63,6 @@ function renderMedia(project) {
       v.dataset.withSound = "1";
       box.classList.add("playing");
       play.remove();
-      if (m.portrait) {
-        const size = el("button", { type: "button", class: "size-toggle", "aria-pressed": "false", text: "⤢ Enlarge" });
-        size.addEventListener("click", () => {
-          const big = box.classList.toggle("playing-portrait");
-          size.setAttribute("aria-pressed", String(big));
-          size.textContent = big ? "⤡ Shrink" : "⤢ Enlarge";
-          if (!big) box.closest(".card").scrollIntoView({ block: "nearest", behavior: "smooth" });
-        });
-        box.append(size);
-      }
     });
     box.append(play);
   } else if (m.type === "image") {
@@ -96,30 +86,16 @@ function renderMedia(project) {
   return box;
 }
 
-// A highlighted result: big number + the screenshot that backs it up (opens in the lightbox) + the source link.
-// Grid tiles use a one-line version instead (see renderCard).
-function proofImg(p) {
-  return el("img", { src: p.img, alt: `${p.stat} ${p.label}: ${p.source}`, loading: "lazy", tabindex: "0", title: "Click to enlarge" });
-}
-function renderProof(p) {
-  return el("div", { class: "proof" }, [
-    el("div", { class: "proof-stat" }, [el("strong", { text: p.stat }), el("span", { text: p.label })]),
-    el("div", { class: "shots proof-shot" }, [proofImg(p)]),
-    el("a", { href: p.url, target: "_blank", rel: "noopener", text: `${p.source} →` })
-  ]);
-}
-
 // Tile picture area: slide 1 is the normal media (cover / video), then the screenshots side by side,
 // then a text slide with the notes. Scrolls sideways (swipe, trackpad, or the arrow buttons).
-// The featured card uses it without the proof and notes slides (those stay open in its text column).
-function renderCarousel(project, media, { withProof = true, withNotes = true } = {}) {
+function renderCarousel(project, media) {
   const track = el("div", { class: "track", tabindex: "0", "aria-label": `${project.title} pictures, scroll sideways` });
   track.append(el("div", { class: "slide slide-main" }, [media]));
-  const shots = [...(withProof && project.proof ? [project.proof.img] : []), ...(project.shots || [])];
+  const shots = [...(project.proof ? [project.proof.img] : []), ...(project.shots || [])];
   shots.forEach((src, i) => track.append(el("div", { class: "slide slide-shot" }, [
     el("img", { class: "shot", src, alt: `${project.title} screenshot ${i + 1}`, loading: "lazy", tabindex: "0", title: "Click to enlarge" })
   ])));
-  if (withNotes && project.facts.length) {
+  if (project.facts.length) {
     track.append(el("div", { class: "slide slide-notes" }, [el("ul", {}, project.facts.map(f => el("li", { text: f })))]));
   }
   const wrap = el("div", { class: "carousel" }, [track]);
@@ -136,70 +112,30 @@ function renderCarousel(project, media, { withProof = true, withNotes = true } =
     next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
   };
   track.addEventListener("scroll", sync, { passive: true });
-  window.addEventListener("resize", sync);  // the featured card's slides appear only on phones
+  window.addEventListener("resize", sync);
   requestAnimationFrame(sync);
   wrap.append(prev, next);
   return wrap;
 }
 
+// Every project gets the same tile: carousel, title, year, one or two lines of text, three technologies.
+// A proof stat is a small number next to the title (full label as tooltip); its screenshot is the first slide.
 function renderCard(project) {
-  const facts = project.facts.length
-    ? el("ul", {}, project.facts.map(f => el("li", { text: f })))
-    : null;
-  const links = project.links.length
-    ? el("div", { class: "links" }, project.links.map(l => l.url.startsWith("#")
-        ? el("a", { href: l.url, text: l.label + " ↑" })
-        : el("a", { href: l.url, target: "_blank", rel: "noopener", text: l.label + " →" })))
-    : null;
-
-  const shotStrip = project.shots ? el("div", { class: "shots" }, project.shots.map((s, i) =>
-    el("img", { src: s, alt: `${project.title} screenshot ${i + 1}`, loading: "lazy", tabindex: "0", title: "Click to enlarge" }))) : null;
-
-  // Featured card: everything open (facts + screenshot strip + full proof box).
-  // Grid tiles: the picture area becomes a sideways-scrolling carousel (cover/video, screenshots, a notes slide),
-  // so every tile has the same height and nothing hides behind a "+ N notes" toggle.
-  const tile = !project.featured;
-  let proof = project.proof ? renderProof(project.proof) : null;
-  let extra = [facts, shotStrip, links];
-  let media = renderMedia(project);
-  // Tiles stay minimal: no link rows, and a proof stat becomes a small number next to the title
-  // (full label as tooltip). The proof screenshot is still the first slide in the carousel.
-  let stat = null;
-  if (tile) {
-    proof = null;
-    if (project.proof) {
-      const p = project.proof;
-      stat = el("span", { class: "title-stat", text: p.stat, title: `${p.stat} ${p.label}` });
-    }
-    media = renderCarousel(project, media);
-    extra = [];
-  } else {
-    // On phones the featured card's screenshots slide in beside the video (CSS hides the strip below);
-    // on wider screens CSS hides those slides and the strip stays.
-    media = renderCarousel(project, media, { withProof: false, withNotes: false });
-  }
-
-  return el("article", { class: "card" + (project.featured ? " featured" : ""), id: project.id, "data-id": project.id }, [
-    media,
+  const p = project.proof;
+  const stat = p ? el("span", { class: "title-stat", text: p.stat, title: `${p.stat} ${p.label}` }) : null;
+  return el("article", { class: "card", id: project.id, "data-id": project.id }, [
+    renderCarousel(project, renderMedia(project)),
     el("div", { class: "body" }, [
       el("h3", {}, [document.createTextNode(project.title), stat ? document.createTextNode(" ") : null, stat]),
-      el("span", { class: "year", text: (tile && project.yearShort) || project.year || "" }),
+      el("span", { class: "year", text: project.yearShort || project.year || "" }),
       el("p", { text: project.short || project.tagline }),
-      proof,
-      el("div", { class: "chips", title: project.stack.join(" · ") },
-        (tile ? project.stack.slice(0, 3) : project.stack).map(s => el("span", { text: s }))),
-      ...extra
+      el("div", { class: "chips", title: project.stack.join(" · ") }, project.stack.slice(0, 3).map(s => el("span", { text: s })))
     ])
   ]);
 }
 
-// The featured card + the next BIG_TILES projects get the large 16:9 tiles; the rest go into a denser grid of portrait tiles
-// (most of those games are portrait phone games, so their clips fill a 9:16 box).
-const BIG_TILES = 6;
 function render() {
-  const cards = window.PROJECTS.map(renderCard);
-  document.getElementById("grid").replaceChildren(...cards.slice(0, BIG_TILES + 1));
-  document.getElementById("grid-tall").replaceChildren(...cards.slice(BIG_TILES + 1));
+  document.getElementById("grid").replaceChildren(...window.PROJECTS.map(renderCard));
   document.getElementById("game-count").textContent = window.PROJECTS.length;
 }
 
@@ -224,19 +160,18 @@ function initLightbox() {
     prev.hidden = next.hidden = list.length < 2;
   }
   function open(thumb) {
-    const car = thumb.closest(".carousel");
-    list = [...(car ? car.querySelectorAll("img.shot") : thumb.parentElement.querySelectorAll("img"))];
+    list = [...thumb.closest(".carousel").querySelectorAll("img.shot")];
     show(list.indexOf(thumb));
     box.showModal();
     document.body.classList.add("lb-open");
   }
 
   document.getElementById("projects").addEventListener("click", e => {
-    const t = e.target.closest(".shots img, img.shot");
+    const t = e.target.closest("img.shot");
     if (t) open(t);
   });
   document.getElementById("projects").addEventListener("keydown", e => {
-    const t = e.target.closest(".shots img, img.shot");
+    const t = e.target.closest("img.shot");
     if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(t); }
   });
 

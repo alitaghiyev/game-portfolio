@@ -1,13 +1,13 @@
 // Portfolio data. To add a project, add an object here; main.js renders it.
 // media.type: "video" (local mp4), "image" (local image), "youtube" (video id), or "none".
-// Order matters: the featured card and the next 6 use the big tiles, the rest go to the smaller portrait grid.
+// Order matters: the page and Reels show the projects in this order, all with the same tile.
 // tags: "mobile", "ai", "tools", "web" (kept as data; the filter bar was removed).
 // reel (optional): portrait media for the Reels view. { type: "video", src, poster } or { type: "images", srcs: [...] }.
 //   Without it, Reels falls back to media (cropped to fill the screen).
 
-// short / yearShort (optional): compact text for grid tiles; the full tagline and year stay for the featured card and Reels.
+// short / yearShort (optional): compact text for grid tiles; the full tagline and year stay for Reels.
 // media.type "clip": local video shown as a poster first, played on click. portrait: true for 9:16 clips.
-// shots (optional): screenshot paths shown as a strip under the card text.
+// shots (optional): screenshot paths shown as slides in the tile.
 const shots = (slug, n) => Array.from({ length: n }, (_, i) => `assets/${slug}/shot${i + 1}.webp`);
 
 window.PROJECTS = [
@@ -15,7 +15,6 @@ window.PROJECTS = [
     id: "taptapdash",
     title: "Tap & Dash",
     year: "2026",
-    featured: true,
     short: "One-button tower descent: tap to jump, tap again to dash down through 30 worlds and 6 bosses.",
     tagline: "One-button tower descent game. Tap to jump, tap again to dash down, and keep falling through 30 worlds, 23 kinds of enemies and 6 bosses.",
     tags: ["mobile", "ai", "tools", "web"],
@@ -324,22 +323,6 @@ window.PROJECTS = [
     links: []
   },
   {
-    id: "bubble-shooter",
-    title: "Bubble Shooter",
-    year: "2023 · L8 Studios",
-    tagline: "Classic hex-grid bubble shooter against the clock: aim with the guide line, bounce off the walls, and drop whole clusters by popping what holds them.",
-    short: "Hex-grid bubble shooter against the clock.",
-    tags: ["mobile"],
-    media: { type: "clip", src: "assets/bubble-shooter/gameplay.mp4", poster: "assets/bubble-shooter/cover.webp", portrait: true },
-    shots: shots("bubble-shooter", 4),
-    stack: ["Unity", "C#"],
-    facts: [
-      "Hex grid with flood-fill matching and a second pass that drops bubbles no longer connected to the top",
-      "Aim line with wall bounces, swap ball, timer and score multipliers"
-    ],
-    links: []
-  },
-  {
     id: "three-line-press",
     title: "Three Line Press",
     year: "2026",
@@ -385,40 +368,6 @@ window.PROJECTS = [
       "120 loads on ten quays in five kinds of weather, a daily load and a quay to build up",
       "Levels are built backwards, so every one is solvable; tests solve all 120 plus two years of daily loads",
       "130-crate level in 32 draw calls, zero allocations per frame"
-    ],
-    links: []
-  },
-  {
-    id: "pocketmoji",
-    title: "PocketMoji",
-    year: "2026",
-    tagline: "Word puzzle where an emoji is the clue. Spell the word, use hints when stuck, and fill a dictionary of everything you solved across food, animals and plants.",
-    short: "Emoji word puzzle: guess the word, fill your dictionary.",
-    tags: ["ai", "web"],
-    media: { type: "clip", src: "assets/pocketmoji/gameplay.mp4", poster: "assets/pocketmoji/cover.webp", portrait: true },
-    shots: shots("pocketmoji", 6),
-    stack: ["React Native", "Expo", "TypeScript"],
-    facts: [
-      "472 questions with hints and difficulty levels; a daily question and streaks",
-      "Shop with 5 themes and 6 backgrounds, badges and a profile page",
-      "One codebase for Android and the web; 108 tests"
-    ],
-    links: []
-  },
-  {
-    id: "puzzlearn",
-    title: "Puzzlearn",
-    year: "2026",
-    tagline: "Jigsaw puzzles for kids where every piece is earned with a question: numbers, Turkish, English, nature, colors and shapes.",
-    short: "Kids' jigsaw puzzles: answer a question, earn a piece.",
-    tags: ["ai", "web"],
-    media: { type: "clip", src: "assets/puzzlearn/gameplay.mp4", poster: "assets/puzzlearn/cover.webp", portrait: false },
-    shots: shots("puzzlearn", 6),
-    stack: ["Unity 6", "C#", "Addressables", "Poki SDK"],
-    facts: [
-      "Six age bands, from picture-only questions for toddlers to order of operations for 11-14",
-      "87 levels from 53 question generators; Turkish and English",
-      "Builds for Windows, WebGL and Android; 3,030 EditMode tests"
     ],
     links: []
   },

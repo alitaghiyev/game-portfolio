@@ -264,8 +264,7 @@
   }, { root: scroller, threshold: 0.6 });
 
   function build() {
-    const order = [...window.PROJECTS].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-    scroller.replaceChildren(...order.map(slide), endSlide());
+    scroller.replaceChildren(...window.PROJECTS.map(slide), endSlide());
     scroller.querySelectorAll(".reel").forEach(r => {
       wirePages(r);
       wireSpeed(r);
