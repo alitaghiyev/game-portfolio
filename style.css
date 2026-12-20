@@ -223,7 +223,6 @@ body.reels-open { overflow: hidden; }
 .reels-tool[hidden] { display: none; }
 .reel-info, .reels-close, .reels-tool[data-fullscreen] { transition: opacity .25s ease; }
 .reels-frame.clean .reel-info,
-.reels-frame.clean .reels-close,
 .reels-frame.clean .reels-tool[data-fullscreen] { opacity: 0; pointer-events: none; }
 .reels:fullscreen { background: #000; }
 .reels:fullscreen .reels-frame { height: 100vh; border-radius: 0; box-shadow: none; }
@@ -287,7 +286,7 @@ body.reels-open { overflow: hidden; }
 }
 .reel.sound-flash .reel-sound { animation: sound-pop .5s ease; }
 @keyframes sound-pop { 40% { transform: scale(1.35); } }
-.reels-frame.clean .reel-sound { opacity: .6; }
+.reels-frame.clean .reel-sound, .reels-frame.clean .reels-close { opacity: .6; }
 
 /* Seek bar: a 36px tall touch strip at the bottom (above the phone's home-swipe edge), with a thin line and a round knob.
    Sits above the text layer; the line thickens while dragging. */

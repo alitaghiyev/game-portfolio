@@ -11,6 +11,9 @@
 // shots (optional): screenshot paths shown as slides in the tile.
 const shots = (slug, n) => Array.from({ length: n }, (_, i) => `assets/${slug}/shot${i + 1}.webp`);
 
+// Master switch for sound. false: every clip stays silent on the page and in Reels, and the sound buttons are hidden.
+window.SOUND = false;
+
 window.PROJECTS = [
   {
     id: "taptapdash",
@@ -46,6 +49,23 @@ window.PROJECTS = [
     links: []
   },
   {
+    id: "leafy-streets",
+    title: "Leafy Streets",
+    year: "2026",
+    tagline: "Idle sweeping game for the web. Autumn has buried a toy-coloured city: drag to pull the leaves into your bin, sell full bins, buy upgrades and robot helpers, and clear one district after another.",
+    short: "Idle sweeping game: clear a whole city of leaves, district by district.",
+    tags: ["mobile", "web", "tools"],
+    media: { type: "clip", src: "assets/leafy-streets/gameplay.mp4", poster: "assets/leafy-streets/cover.webp", portrait: false },
+    shots: shots("leafy-streets", 7),
+    stack: ["Unity 6", "C#", "WebGL", "URP", "Poki SDK"],
+    facts: [
+      "Up to about 700,000 leaves in the city, drawn as chunk meshes because WebGL has no compute buffers",
+      "Start view on a Redmi Note 7 went from 5 to 45 FPS: dynamic resolution, a lighter city shader, no per-leaf instancing",
+      "Day and night cycle, 12 languages, missions, a leaf album; a build of about 13 MB"
+    ],
+    links: []
+  },
+  {
     id: "hex-strategy",
     title: "Hex Strategy",
     year: "2026",
@@ -61,6 +81,23 @@ window.PROJECTS = [
       "Map and campaign editors, a touch layout for phones; 444 tests"
     ],
     links: []
+  },
+  {
+    id: "blast-and-grab",
+    title: "Blast & Grab",
+    year: "2026",
+    tagline: "Roblox game: jump into a cannon, stop the needle on green, steer and flip through the air, then grab every item and pet around you before heading home to sell and upgrade.",
+    short: "Roblox cannon game: launch, flip, grab pets and loot, fly farther.",
+    tags: ["mobile"],
+    media: { type: "clip", src: "assets/blast-and-grab/gameplay.mp4", poster: "assets/blast-and-grab/cover.webp", portrait: false },
+    shots: shots("blast-and-grab", 7),
+    stack: ["Roblox Studio", "Luau"],
+    facts: [
+      "15 zones on one seamless 10 km road, from a meadow to space",
+      "74 pets that earn coins while you are away, 22 cannons, gear, quests and speedrun boards",
+      "Progress curve tuned with a simulation of the whole economy; Turkish and English"
+    ],
+    links: [{ label: "Play on Roblox", url: "https://www.roblox.com/games/139046807314706" }]
   },
   {
     id: "skip-and-dive",
@@ -127,6 +164,23 @@ window.PROJECTS = [
       "Deterministic battle simulation with command recording and replay",
       "Recruitment banners with rate tables, 10-pulls and history; squads, daily tasks, shop and story scenes",
       "Stage, unit, enemy and story editors; 674 EditMode and 40 PlayMode tests"
+    ],
+    links: []
+  },
+  {
+    id: "yolcu",
+    title: "Yolçu",
+    year: "2026",
+    tagline: "Travel guide website for Azerbaijan built around a map that never leaves the screen: pick a region, read about a place, save it, and let the trip planner lay out your days.",
+    short: "Website: a map-first travel guide to Azerbaijan with a trip planner.",
+    tags: ["web"],
+    media: { type: "clip", src: "assets/yolcu/gameplay.mp4", poster: "assets/yolcu/cover.webp", portrait: false },
+    shots: shots("yolcu", 5),
+    stack: ["TypeScript", "MapLibre GL", "Vite"],
+    facts: [
+      "532 places in 74 districts and 14 regions, in Azerbaijani, Russian and English",
+      "The planner runs in the browser and works around opening hours and driving times",
+      "Prerendered static pages that also work offline"
     ],
     links: []
   },

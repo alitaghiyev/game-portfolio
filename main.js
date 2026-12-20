@@ -38,12 +38,12 @@ function renderMedia(project) {
     box.append(el("video", { src: m.src, poster: m.poster || "", muted: "", loop: "", playsinline: "", autoplay: "" }));
   } else if (m.type === "clip") {
     // Silent preview: the clip loops muted while it is on screen (see autoPreview). A click restarts it
-    // with sound and controls, inside the same box.
+    // with controls, and with sound if SOUND (projects.js) is on, inside the same box.
     box.classList.add("clip");
     const v = el("video", { poster: m.poster, loop: "", playsinline: "", preload: "none", "aria-label": `${project.title} gameplay video` });
     v.muted = true;
     v.dataset.src = m.src;
-    const play = el("button", { class: "play sound", "aria-label": `Play ${project.title} with sound`, text: "🔊 Sound" });
+    const play = el("button", { class: "play sound", "aria-label": `Play ${project.title}${window.SOUND ? " with sound" : ""}`, text: window.SOUND ? "🔊 Sound" : "▶ Play" });
     box.append(v, play);
     v.addEventListener("click", () => { if (!v.dataset.withSound) play.click(); });
     // Resuming one with its own play control also pauses any other clip that has sound.
@@ -57,7 +57,8 @@ function renderMedia(project) {
       if (!v.src) v.src = v.dataset.src;
       v.loop = false;
       v.controls = true;
-      v.muted = false;
+      v.muted = !window.SOUND;
+      if (!window.SOUND) v.addEventListener("volumechange", () => { if (!v.muted) v.muted = true; });
       v.currentTime = 0;
       v.play().catch(() => {});
       v.dataset.withSound = "1";

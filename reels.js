@@ -64,7 +64,7 @@
       shots.length ? make("button", { type: "button", class: "reel-nav reel-next", "aria-label": "Next picture", text: "›" }) : null,
       shots.length ? make("div", { class: "reel-dots", "aria-hidden": "true" }, [null, ...shots].map((_, i) => make("span", { class: i === 0 ? "on" : "" }))) : null,
       hasVideo ? make("div", { class: "reel-speed", "aria-hidden": "true", text: "2x ▸▸" }) : null,
-      hasVideo ? make("button", { type: "button", class: "reel-sound", "aria-label": "Sound on", text: "🔇" }) : null,
+      hasVideo && window.SOUND ? make("button", { type: "button", class: "reel-sound", "aria-label": "Sound on", text: "🔇" }) : null,
       make("div", { class: "reel-info" }, [
         make("h3", { text: p.title }),
         make("p", { class: "reel-desc", text: p.tagline }),
@@ -134,11 +134,11 @@
     page.addEventListener("contextmenu", e => e.preventDefault());  // a long press would open the save-video menu
   }
 
-  // Sound, like Instagram: one setting for every reel, ON by default.
+  // Sound, like Instagram: one setting for every reel, ON by default (unless SOUND in projects.js turns it all off).
   // Browsers refuse sound before the visitor has touched the page (phones open Reels on load), so the first
   // video may have to start muted ("blocked"); the visitor's first tap or click anywhere then turns sound on.
   // A tap on the video or the speaker button switches it off and on again.
-  let soundOn = true, blocked = false;
+  let soundOn = window.SOUND, blocked = false;
   function showSound() {
     const on = soundOn && !blocked;
     scroller.querySelectorAll(".reel-sound").forEach(b => {
@@ -277,7 +277,7 @@
   // First-visit hint: shows the gestures for a few seconds, then never again on this device.
   const hint = make("div", { class: "reels-hint", "aria-hidden": "true" }, [
     make("p", {}, [make("b", { text: "Hold" }), document.createTextNode(" for 2x speed")]),
-    make("p", {}, [make("b", { text: "Tap" }), document.createTextNode(" for sound on / off")]),
+    make("p", {}, [make("b", { text: "Tap" }), document.createTextNode(window.SOUND ? " for sound on / off" : " to hide the text")]),
     make("p", {}, [make("b", { text: "Swipe ←" }), document.createTextNode(" for screenshots")]),
     make("p", {}, [make("b", { text: "Swipe ↑" }), document.createTextNode(" for the next game")])
   ]);
@@ -358,9 +358,9 @@
     if (swallowClick) { swallowClick = false; return; }
     const reel = e.target.closest(".reel");
     if (e.target.closest(".reel-sound")) return toggleSound(reel);
-    // Tap on the video: sound on / off. Tap on a screenshot: hide / show the text.
+    // Tap on the video: sound on / off. Tap on a screenshot, or anywhere when SOUND is off: hide / show the text.
     if (e.target.closest(".reel-pages")) {
-      if (reel.querySelector("video") && !reel.classList.contains("on-shots")) toggleSound(reel);
+      if (window.SOUND && reel.querySelector("video") && !reel.classList.contains("on-shots")) toggleSound(reel);
       else setClean(!frame.classList.contains("clean"));
     }
   });
