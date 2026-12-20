@@ -57,11 +57,18 @@ h3 { font-size: 1.1rem; font-weight: 600; margin: 0; }
 
 section { padding: 32px 0; border-top: 1px solid var(--line); }
 
-/* Projects: one grid of identical 4:5 tiles; portrait and landscape clips are both cropped to fill them.
-   4 columns on desktop, 3 on tablets, 2 on phones */
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 16px; align-items: start; }
-@media (max-width: 900px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Projects: portrait (9:16) and landscape tiles mixed in one grid. A landscape tile spans 3 columns, which at 16:9 is
+   as tall as a portrait tile, so both use the same height. 5 columns on desktop, 3 on tablets, 2 on phones. */
+#projects { container-type: inline-size; }
+.grid { --cols: 5; --gap: 16px; --tile-h: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 16 / 9);
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-flow: dense; gap: 28px var(--gap); align-items: start; }
+.card.wide { grid-column: span 3; }
+@media (max-width: 900px) { .grid { --cols: 3; } }
+@media (max-width: 600px) {
+  .grid { --cols: 2; }
+  .card.wide { grid-column: span 2; }
+  .card.wide .carousel { height: auto; aspect-ratio: 16 / 9; }
+}
 .section-head { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-bottom: 18px; }
 .section-head h2 { margin: 0; }
 .section-head h2 .count { font-family: var(--mono); font-size: .62em; font-weight: 400; color: var(--muted); vertical-align: middle; margin-left: 4px; }
@@ -119,7 +126,7 @@ body.lb-open { overflow: hidden; }
 .chips { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
 .chips span + span::before { content: " · "; }
 /* Tile carousel: cover/video, screenshots side by side, then a notes slide. Scrolls sideways. */
-.carousel { position: relative; aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--surface-2); }
+.carousel { position: relative; height: var(--tile-h); border-radius: var(--radius); overflow: hidden; background: var(--surface-2); }
 .carousel .track {
   display: flex; gap: 4px; height: 100%; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scrollbar-width: none; outline: none;

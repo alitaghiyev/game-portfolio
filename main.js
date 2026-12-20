@@ -118,12 +118,12 @@ function renderCarousel(project, media) {
   return wrap;
 }
 
-// Every project gets the same tile: carousel, title, year, one or two lines of text, three technologies.
+// Phone games get a portrait tile, landscape games a wide one of the same height: carousel, title, year, one or two lines of text, three technologies.
 // A proof stat is a small number next to the title (full label as tooltip); its screenshot is the first slide.
 function renderCard(project) {
   const p = project.proof;
   const stat = p ? el("span", { class: "title-stat", text: p.stat, title: `${p.stat} ${p.label}` }) : null;
-  return el("article", { class: "card", id: project.id, "data-id": project.id }, [
+  return el("article", { class: "card" + (project.media.portrait === false ? " wide" : ""), id: project.id, "data-id": project.id }, [
     renderCarousel(project, renderMedia(project)),
     el("div", { class: "body" }, [
       el("h3", {}, [document.createTextNode(project.title), stat ? document.createTextNode(" ") : null, stat]),
